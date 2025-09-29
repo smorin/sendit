@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Base64 Icons</title>
+</head>
+<body>
+  <h3>Copy these data URLs to create PNG files</h3>
+  <pre id="output"></pre>
+
+  <script>
+    function createIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#4285f4';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = Math.max(2, size / 16);
+      ctx.lineCap = 'round';
+
+      const margin = size / 4;
+      const startX = margin;
+      const startY = size - margin;
+      const endX = size - margin;
+      const endY = margin;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      const headSize = size / 8;
+      ctx.beginPath();
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX - headSize, endY);
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX, endY + headSize);
+      ctx.stroke();
+
+      return canvas.toDataURL().split(',')[1];
+    }
+
+    const sizes = [16, 48, 128];
+    let output = '';
+
+    sizes.forEach(size => {
+      const base64 = createIcon(size);
+      output += `icon${size}.png base64 data:\n${base64}\n\n`;
+    });
+
+    document.getElementById('output').textContent = output;
+  </script>
+</body>
+</html>

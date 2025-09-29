@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1d1d1f;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.settings-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #1d1d1f;
+}
+
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+}
+
+.form-group input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #0071e3;
+  color: white;
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  background: #0051d5;
+}
+
+.btn-secondary {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: 1px solid #d2d2d7;
+}
+
+.btn-secondary:hover {
+  background: #e8e8ed;
+}
+
+.btn-danger {
+  background: #ff3b30;
+  color: white;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.btn-danger:hover {
+  background: #d70015;
+}
+
+.test-result {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+}
+
+.test-result.success {
+  background: #d4f4dd;
+  color: #00703c;
+  border: 1px solid #00703c;
+  display: block;
+}
+
+.test-result.error {
+  background: #ffd4d4;
+  color: #d70015;
+  border: 1px solid #d70015;
+  display: block;
+}
+
+.history-stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f5f5f7;
+  border-radius: 8px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  color: #6e6e73;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.history-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.history-item {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px solid #e0e0e0;
+  background: #f5f5f7;
+}
+
+.history-item.success {
+  border-left: 3px solid #34a853;
+}
+
+.history-item.error {
+  border-left: 3px solid #ea4335;
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.history-domain {
+  font-weight: 500;
+  color: #1d1d1f;
+}
+
+.history-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: white;
+}
+
+.history-status.success {
+  color: #00703c;
+  background: #d4f4dd;
+}
+
+.history-status.error {
+  color: #d70015;
+  background: #ffd4d4;
+}
+
+.history-details {
+  font-size: 12px;
+  color: #6e6e73;
+}
+
+.loading {
+  text-align: center;
+  color: #6e6e73;
+  padding: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6e6e73;
+  padding: 40px;
+}
+
+.info-text {
+  color: #6e6e73;
+  margin-bottom: 8px;
+}
+
+.code-block {
+  margin-bottom: 20px;
+}
+
+.code-block h4 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #1d1d1f;
+}
+
+.code-block pre {
+  background: #f5f5f7;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.save-success {
+  animation: successFlash 0.5s ease;
+}
+
+@keyframes successFlash {
+  0% { background: #0071e3; }
+  50% { background: #34a853; }
+  100% { background: #0071e3; }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+</head>
+<body>
+  <h3>Generate Chrome Extension Icons</h3>
+  <p>Right-click each icon and save as the specified filename in the icons/ folder:</p>
+
+  <div style="display: flex; gap: 20px; align-items: flex-end;">
+    <div>
+      <p>icon16.png (16x16)</p>
+      <canvas id="icon16" width="16" height="16" style="border: 1px solid #ccc; image-rendering: pixelated; width: 64px; height: 64px;"></canvas>
+    </div>
+
+    <div>
+      <p>icon48.png (48x48)</p>
+      <canvas id="icon48" width="48" height="48" style="border: 1px solid #ccc;"></canvas>
+    </div>
+
+    <div>
+      <p>icon128.png (128x128)</p>
+      <canvas id="icon128" width="128" height="128" style="border: 1px solid #ccc;"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#4285f4';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = Math.max(2, size / 16);
+      ctx.lineCap = 'round';
+
+      const margin = size / 4;
+      const startX = margin;
+      const startY = size - margin;
+      const endX = size - margin;
+      const endY = margin;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      const headSize = size / 8;
+      ctx.beginPath();
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX - headSize, endY);
+      ctx.moveTo(endX, endY);
+      ctx.lineTo(endX, endY + headSize);
+      ctx.stroke();
+    }
+
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+
+    document.querySelectorAll('canvas').forEach(canvas => {
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL();
+      link.download = canvas.id + '.png';
+      link.style.display = 'block';
+      link.appendChild(canvas.cloneNode(true));
+      canvas.parentNode.replaceChild(link, canvas);
+    });
+  </script>
+</body>
+</html>

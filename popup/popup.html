@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SendIt</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>SendIt</h2>
+
+    <div class="current-tab">
+      <div class="url-preview" id="currentUrl"></div>
+      <button id="sendBtn" class="btn-primary">
+        <span class="btn-icon">↗</span>
+        Send Current URL
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="history-section">
+      <h3>Recent Activity</h3>
+      <div id="historyList" class="history-list">
+        <div class="loading">Loading...</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="#" id="optionsLink">Settings</a>
+      <a href="#" id="historyLink">Full History</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

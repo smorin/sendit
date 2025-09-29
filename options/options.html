@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SendIt Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SendIt Settings</h1>
+    </header>
+
+    <main>
+      <section class="settings-section">
+        <h2>Endpoint Configuration</h2>
+
+        <div class="form-group">
+          <label for="endpoint">Endpoint URL</label>
+          <input type="text" id="endpoint" placeholder="http://localhost:3000/receive">
+          <small>The URL where the data will be sent</small>
+        </div>
+
+        <div class="form-group">
+          <label for="method">HTTP Method</label>
+          <select id="method">
+            <option value="POST">POST (JSON body)</option>
+            <option value="GET">GET (URL parameters)</option>
+            <option value="PUT">PUT (JSON body)</option>
+          </select>
+          <small>Choose how the data should be sent</small>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="notifications">
+            <span>Show notifications</span>
+          </label>
+          <small>Display success/error notifications when sending URLs</small>
+        </div>
+
+        <button id="testBtn" class="btn-secondary">Test Connection</button>
+        <div id="testResult" class="test-result"></div>
+
+        <button id="saveBtn" class="btn-primary">Save Settings</button>
+      </section>
+
+      <section class="settings-section">
+        <h2>History</h2>
+
+        <div class="history-stats">
+          <div class="stat-item">
+            <span class="stat-label">Total Sent:</span>
+            <span id="totalSent" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Success Rate:</span>
+            <span id="successRate" class="stat-value">0%</span>
+          </div>
+        </div>
+
+        <div class="history-header">
+          <h3>Recent Activity</h3>
+          <button id="clearHistoryBtn" class="btn-danger">Clear History</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="loading">Loading...</div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Keyboard Shortcut</h2>
+        <p class="info-text">
+          Current shortcut: <strong>Ctrl+Shift+S</strong> (Windows/Linux) or <strong>Cmd+Shift+S</strong> (Mac)
+        </p>
+        <p class="info-text">
+          To change this shortcut, go to chrome://extensions/shortcuts
+        </p>
+      </section>
+
+      <section class="settings-section">
+        <h2>Data Format</h2>
+        <div class="code-block">
+          <h4>POST/PUT JSON Format:</h4>
+          <pre>{
+  "url": "https://example.com/page",
+  "title": "Page Title",
+  "domain": "example.com",
+  "baseDomain": "example.com",
+  "timestamp": "2024-01-27T10:30:00Z"
+}</pre>
+        </div>
+
+        <div class="code-block">
+          <h4>GET Query Parameters:</h4>
+          <pre>?url=https%3A%2F%2Fexample.com%2Fpage
+&title=Page%20Title
+&domain=example.com
+&baseDomain=example.com
+&timestamp=2024-01-27T10%3A30%3A00Z</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
